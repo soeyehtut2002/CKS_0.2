@@ -1,0 +1,127 @@
+Base URL (adjust if needed):
+
+http://localhost:8000/api
+
+1️⃣ CREATE Booking (POST)
+Endpoint
+POST /api/bookings
+
+Headers
+Content-Type: application/json
+Accept: application/json
+
+Body (JSON)
+{
+  "clientName": "Alice Johnson",
+  "scheduleTime": "2025-01-20 14:30:00",
+  "serviceType": "Haircut & Styling",
+  "primaryPhone": "+1-555-123-4567",
+  "secondaryPhone": "+1-555-987-6543",
+  "email": "alice@example.com"
+}
+
+Expected Response (201)
+{
+  "message": "Booking created successfully",
+  "data": {
+    "bookingId": 1,
+    "clientName": "Alice Johnson",
+    "scheduleTime": "2025-01-20T14:30:00.000000Z",
+    "serviceType": "Haircut & Styling",
+    "primaryPhone": "+1-555-123-4567",
+    "secondaryPhone": "+1-555-987-6543",
+    "email": "alice@example.com"
+  }
+}
+
+2️⃣ LIST All Bookings (GET)
+Endpoint
+GET /api/bookings
+
+Expected Response (200)
+[
+  {
+    "bookingId": 1,
+    "clientName": "Alice Johnson",
+    "scheduleTime": "2025-01-20T14:30:00.000000Z",
+    "serviceType": "Haircut & Styling",
+    "primaryPhone": "+1-555-123-4567",
+    "secondaryPhone": "+1-555-987-6543",
+    "email": "alice@example.com"
+  }
+]
+
+3️⃣ GET Single Booking (GET)
+Endpoint
+GET /api/bookings/1
+
+Expected Response (200)
+{
+  "bookingId": 1,
+  "clientName": "Alice Johnson",
+  "scheduleTime": "2025-01-20T14:30:00.000000Z",
+  "serviceType": "Haircut & Styling",
+  "primaryPhone": "+1-555-123-4567",
+  "secondaryPhone": "+1-555-987-6543",
+  "email": "alice@example.com"
+}
+
+4️⃣ UPDATE Booking (PUT)
+Endpoint
+PUT /api/bookings/1
+
+Headers
+Content-Type: application/json
+Accept: application/json
+
+Body (JSON)
+{
+  "clientName": "Alice Johnson",
+  "scheduleTime": "2025-01-20 16:00:00",
+  "serviceType": "Hair Coloring",
+  "primaryPhone": "+1-555-123-4567",
+  "secondaryPhone": null,
+  "email": "alice.johnson@example.com"
+}
+
+Expected Response (200)
+{
+  "message": "Booking updated successfully",
+  "data": {
+    "bookingId": 1,
+    "clientName": "Alice Johnson",
+    "scheduleTime": "2025-01-20T16:00:00.000000Z",
+    "serviceType": "Hair Coloring",
+    "primaryPhone": "+1-555-123-4567",
+    "secondaryPhone": null,
+    "email": "alice.johnson@example.com"
+  }
+}
+
+5️⃣ DELETE Booking (DELETE)
+Endpoint
+DELETE /api/bookings/1
+
+Expected Response (200)
+{
+  "message": "Booking deleted successfully"
+}
+
+6️⃣ Error Test (Duplicate scheduleTime)
+POST /api/bookings
+{
+  "clientName": "Bob Smith",
+  "scheduleTime": "2025-01-20 16:00:00",
+  "serviceType": "Facial",
+  "primaryPhone": "5559998888"
+}
+
+Expected Response (422)
+{
+  "message": "The schedule time has already been taken.",
+  "errors": {
+    "scheduleTime": [
+      "The schedule time has already been taken."
+    ]
+  }
+}

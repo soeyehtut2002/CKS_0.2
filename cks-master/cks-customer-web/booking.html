@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty Sloon - Book Your Appointment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f5f2;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #f8e2e7 0%, #f5d9e1 100%);
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: #d17a9a;
+            margin-right: 15px;
+        }
+
+        h1 {
+            color: #b05c7a;
+            font-size: 2.8rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            color: #888;
+            font-size: 1.1rem;
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .booking-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .form-section {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .info-section {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            background: linear-gradient(to bottom right, #fdf6f8, #fefbfd);
+        }
+
+        h2 {
+            color: #b05c7a;
+            font-weight: 400;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f0e6ea;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e8d5de;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background-color: #fdfbfc;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #d17a9a;
+            box-shadow: 0 0 0 3px rgba(209, 122, 154, 0.1);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .service-option {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid #e8d5de;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .service-option:hover {
+            background-color: #fdf6f8;
+        }
+
+        .service-option.selected {
+            border-color: #d17a9a;
+            background-color: #fdf6f8;
+        }
+
+        .service-option input {
+            width: auto;
+            margin-right: 8px;
+        }
+
+        .time-slots {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .time-slot {
+            padding: 10px 15px;
+            border: 1px solid #e8d5de;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            flex: 1;
+            min-width: 80px;
+        }
+
+        .time-slot:hover {
+            background-color: #fdf6f8;
+        }
+
+        .time-slot.selected {
+            border-color: #d17a9a;
+            background-color: #fdf6f8;
+            color: #b05c7a;
+            font-weight: 500;
+        }
+
+        .submit-btn {
+            background-color: #d17a9a;
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background-color: #b05c7a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(176, 92, 122, 0.2);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .info-icon {
+            font-size: 1.5rem;
+            color: #d17a9a;
+            margin-right: 15px;
+            min-width: 30px;
+        }
+
+        .info-content h3 {
+            color: #b05c7a;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .info-content p {
+            color: #666;
+        }
+
+        .salon-hours {
+            margin-top: 30px;
+        }
+
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .hours-table tr {
+            border-bottom: 1px solid #f0e6ea;
+        }
+
+        .hours-table td {
+            padding: 10px 0;
+        }
+
+        .hours-table td:first-child {
+            font-weight: 500;
+            color: #666;
+        }
+
+        .hours-table td:last-child {
+            text-align: right;
+            color: #888;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #888;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            margin-top: 30px;
+        }
+
+        .required {
+            color: #d17a9a;
+        }
+
+        @media (max-width: 768px) {
+            .booking-container {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .form-section, .info-section {
+                padding: 20px;
+            }
+        }
+
+        .success-message {
+            display: none;
+            background-color: #f0f9f0;
+            border: 1px solid #c3e6c3;
+            color: #2d5a2d;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .success-message i {
+            font-size: 3rem;
+            color: #4caf50;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-spa logo-icon"></i>
+                <h1>Beauty Sloon</h1>
+            </div>
+            <p class="tagline">Book your appointment for a relaxing beauty experience. Our experts are ready to help you look and feel your best.</p>
+        </header>
+
+        <div class="booking-container">
+            <div class="form-section">
+                <h2>Book Your Appointment</h2>
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="name">Full Name <span class="required">*</span></label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Primary Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sec-phone">Secondary Phone Number</label>
+                        <input type="tel" id="sec-phone" name="sec-phone" placeholder="Enter your phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email address">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="service">Select Service <span class="required">*</span></label>
+                        <div class="services-grid">
+                            <label class="service-option">
+                                <input type="radio" name="service" value="facial" required> Facial Treatment
+                            </label>
+                            <label class="service-option">
+                                <input type="radio" name="service" value="manicure"> Manicure
+                            </label>
+                            <label class="service-option">
+                                <input type="radio" name="service" value="pedicure"> Pedicure
+                            </label>
+                            <label class="service-option">
+                                <input type="radio" name="service" value="haircut"> Haircut & Styling
+                            </label>
+                            <label class="service-option">
+                                <input type="radio" name="service" value="massage"> Relaxing Massage
+                            </label>
+                            <label class="service-option">
+                                <input type="radio" name="service" value="waxing"> Waxing
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Preferred Date <span class="required">*</span></label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="time">Preferred Time <span class="required">*</span></label>
+                        <div class="time-slots">
+                            <div class="time-slot">9:00 AM</div>
+                            <div class="time-slot">10:30 AM</div>
+                            <div class="time-slot">12:00 PM</div>
+                            <div class="time-slot">2:00 PM</div>
+                            <div class="time-slot">3:30 PM</div>
+                            <div class="time-slot">5:00 PM</div>
+                        </div>
+                        <input type="hidden" id="time" name="time" required>
+                    </div>
+
+                    <!-- <div class="form-group">
+                        <label for="therapist">Preferred Therapist (Optional)</label>
+                        <select id="therapist" name="therapist">
+                            <option value="">No Preference</option>
+                            <option value="sarah">Sarah Johnson</option>
+                            <option value="maya">Maya Williams</option>
+                            <option value="lisa">Lisa Chen</option>
+                            <option value="emma">Emma Davis</option>
+                        </select>
+                    </div> -->
+
+                    <div class="form-group">
+                        <label for="notes">Special Requests or Notes</label>
+                        <textarea id="notes" name="notes" rows="3" placeholder="Any special requests or additional information"></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-calendar-check"></i> Book Appointment
+                    </button>
+                </form>
+
+                <div class="success-message" id="successMessage">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Appointment Booked Successfully!</h3>
+                    <p>Thank you for booking with Beauty Sloon. We have sent a confirmation to your contact details.</p>
+                    <p>We look forward to seeing you!</p>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2>Why Choose Beauty Sloon?</h2>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Expert Beauticians</h3>
+                        <p>Our team consists of certified professionals with years of experience in the beauty industry.</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Natural Products</h3>
+                        <p>We use only high-quality, natural and organic products that are safe for your skin and body.</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Flexible Scheduling</h3>
+                        <p>We offer flexible appointment times to accommodate your busy schedule.</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Relaxing Environment</h3>
+                        <p>Our salon is designed to provide a peaceful, calming atmosphere for your beauty treatments.</p>
+                    </div>
+                </div>
+
+                <div class="salon-hours">
+                    <h3>Salon Hours</h3>
+                    <table class="hours-table">
+                        <tr>
+                            <td>Monday - Friday</td>
+                            <td>9:00 AM - 7:00 PM</td>
+                        </tr>
+                        <tr>
+                            <td>Saturday</td>
+                            <td>9:00 AM - 6:00 PM</td>
+                        </tr>
+                        <tr>
+                            <td>Sunday</td>
+                            <td>10:00 AM - 4:00 PM</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="info-item" style="margin-top: 30px;">
+                    <div class="info-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Need Help?</h3>
+                        <p>Call us at <strong>(123) 456-7890</strong> or email <strong>info@beautysloon.com</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2023 Beauty Sloon. All rights reserved. | 123 Beauty Street, Glamour City, GC 10001</p>
+            <p>Follow us: 
+                <i class="fab fa-instagram" style="margin: 0 5px; color: #d17a9a;"></i>
+                <i class="fab fa-facebook" style="margin: 0 5px; color: #d17a9a;"></i>
+                <i class="fab fa-pinterest" style="margin: 0 5px; color: #d17a9a;"></i>
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

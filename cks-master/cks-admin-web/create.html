@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h2>Create New Booking</h2>
+            <a href="index.html" class="btn-secondary">← Back to Bookings</a>
+        </header>
+
+        <form id="bookingForm">
+            <input type="hidden" id="bookingId">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="clientName">Client Name *</label>
+                    <input type="text" id="clientName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="serviceType">Service Type *</label>
+                    <select id="serviceType" required>
+                        <option value="">Select a service</option>
+                        <option value="Haircut">Haircut</option>
+                        <option value="Coloring">Coloring</option>
+                        <option value="Manicure">Manicure</option>
+                        <option value="Pedicure">Pedicure</option>
+                        <option value="Facial">Facial</option>
+                        <option value="Massage">Massage</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="scheduleTime">Schedule Time *</label>
+                    <input type="datetime-local" id="scheduleTime" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="primaryPhone">Primary Phone *</label>
+                    <input type="tel" id="primaryPhone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="secondaryPhone">Secondary Phone</label>
+                    <input type="tel" id="secondaryPhone">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes">Notes (Optional)</label>
+                    <textarea id="notes" rows="3"></textarea>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Save Booking</button>
+                <button type="button" onclick="window.location.href='index.html'" class="btn-secondary">Cancel</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
